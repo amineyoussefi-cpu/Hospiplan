@@ -4,13 +4,13 @@ import api from '../api/axios'
 
 const StatCard = ({ title, value, icon, color }) => (
   <div className="col-md-3 mb-4">
-    <div className={`card border-0 shadow-sm h-100`}>
+    <div className="card border-0 shadow-sm h-100">
       <div className="card-body d-flex align-items-center gap-3">
         <div
           className={`rounded-circle bg-${color} bg-opacity-10 d-flex align-items-center justify-content-center`}
-          style={{ width: 56, height: 56, fontSize: 24 }}
+          style={{ width: 56, height: 56, flexShrink: 0 }}
         >
-          {icon}
+          <i className={`bi ${icon} text-${color}`} style={{ fontSize: 22 }} />
         </div>
         <div>
           <div className="text-muted small">{title}</div>
@@ -86,25 +86,25 @@ const Dashboard = () => {
           <StatCard
             title="Staff total"
             value={stats.totalStaff}
-            icon="👥"
+            icon="bi-people-fill"
             color="primary"
           />
           <StatCard
             title="Staff actif"
             value={stats.activeStaff}
-            icon="✅"
+            icon="bi-person-check-fill"
             color="success"
           />
           <StatCard
             title="Services"
             value={stats.totalServices}
-            icon="🏥"
+            icon="bi-hospital-fill"
             color="info"
           />
           <StatCard
             title="Gardes aujourd'hui"
             value={stats.shiftsToday}
-            icon="📅"
+            icon="bi-calendar-check"
             color="warning"
           />
         </div>
@@ -114,21 +114,21 @@ const Dashboard = () => {
           <StatCard
             title="Absences en cours"
             value={stats.ongoingAbsences}
-            icon="🤒"
+            icon="bi-person-x-fill"
             color="danger"
           />
           <StatCard
             title="Gardes sous-effectif"
             value={stats.understaffedShifts}
-            icon="⚠️"
+            icon="bi-exclamation-triangle-fill"
             color="warning"
           />
         </div>
 
         {/* Alertes visuelles */}
         {stats.understaffedShifts > 0 && (
-          <div className="alert alert-warning d-flex align-items-center mt-2" role="alert">
-            <span className="me-2">⚠️</span>
+          <div className="alert alert-warning d-flex align-items-center gap-2 mt-2" role="alert">
+            <i className="bi bi-exclamation-triangle-fill" />
             <span>
               <strong>{stats.understaffedShifts} garde(s)</strong> sont actuellement en sous-effectif.
             </span>
@@ -136,8 +136,8 @@ const Dashboard = () => {
         )}
 
         {stats.ongoingAbsences > 0 && (
-          <div className="alert alert-danger d-flex align-items-center" role="alert">
-            <span className="me-2">🤒</span>
+          <div className="alert alert-danger d-flex align-items-center gap-2" role="alert">
+            <i className="bi bi-person-x-fill" />
             <span>
               <strong>{stats.ongoingAbsences} membre(s)</strong> du staff sont actuellement absents.
             </span>

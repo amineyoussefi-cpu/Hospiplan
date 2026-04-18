@@ -1,7 +1,7 @@
 from rest_framework import serializers
 from .models import (
     Role, Specialty, ContractType, Certification,
-    Staff, Contract, StaffCertification
+    Staff, Contract, StaffCertification, StaffRole, StaffSpecialty,
 )
 
 
@@ -47,6 +47,18 @@ class StaffCertificationSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = StaffCertification
+        fields = '__all__'
+
+
+class StaffRoleSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = StaffRole
+        fields = '__all__'
+
+
+class StaffSpecialtySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = StaffSpecialty
         fields = '__all__'
 
 

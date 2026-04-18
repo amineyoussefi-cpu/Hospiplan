@@ -5,14 +5,37 @@ import api from '../api/axios'
 // ── Formulaire création staff ──────────────────────────────
 const StaffForm = ({ onCreated, onClose }) => {
   const [form, setForm] = useState({
-    first_name: '', last_name: '', email: '', phone: '', is_active: true
+    first_name: '', last_name: '', email: '', phone: '', is_active: true,
+    role_ids: [],
+    specialty_ids: [],
   })
+  const [roles, setRoles] = useState([])
+  const [specialties, setSpecialties] = useState([])
   const [error, setError] = useState(null)
   const [loading, setLoading] = useState(false)
+
+  useEffect(() => {
+    Promise.all([
+      api.get('/staff/roles/'),
+      api.get('/staff/specialties/'),
+    ]).then(([rolesRes, specsRes]) => {
+      setRoles(rolesRes.data)
+      setSpecialties(specsRes.data)
+    })
+  }, [])
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target
     setForm((prev) => ({ ...prev, [name]: type === 'checkbox' ? checked : value }))
+  }
+
+  const toggleItem = (field, id) => {
+    setForm((prev) => ({
+      ...prev,
+      [field]: prev[field].includes(id)
+        ? prev[field].filter((x) => x !== id)
+        : [...prev[field], id],
+    }))
   }
 
   const handleSubmit = async (e) => {
@@ -20,7 +43,19 @@ const StaffForm = ({ onCreated, onClose }) => {
     setLoading(true)
     setError(null)
     try {
-      await api.post('/staff/staff/', form)
+      const { role_ids, specialty_ids, ...staffData } = form
+      const res = await api.post('/staff/staff/', staffData)
+      const staffId = res.data.id
+
+      await Promise.all([
+        ...role_ids.map((roleId) =>
+          api.post('/staff/staff-roles/', { staff: staffId, role: roleId })
+        ),
+        ...specialty_ids.map((specId) =>
+          api.post('/staff/staff-specialties/', { staff: staffId, specialty: specId })
+        ),
+      ])
+
       onCreated()
       onClose()
     } catch (err) {
@@ -71,6 +106,61 @@ const StaffForm = ({ onCreated, onClose }) => {
                     value={form.phone} onChange={handleChange}
                   />
                 </div>
+
+                {/* Rôles */}
+                <div className="col-12">
+                  <label className="form-label">Rôles</label>
+                  <div
+                    className="border rounded p-2"
+                    style={{ maxHeight: 120, overflowY: 'auto' }}
+                  >
+                    {roles.map((r) => (
+                      <div key={r.id} className="form-check">
+                        <input
+                          type="checkbox"
+                          className="form-check-input"
+                          id={`role-${r.id}`}
+                          checked={form.role_ids.includes(r.id)}
+                          onChange={() => toggleItem('role_ids', r.id)}
+                        />
+                        <label className="form-check-label" htmlFor={`role-${r.id}`}>
+                          {r.name}
+                        </label>
+                      </div>
+                    ))}
+                    {roles.length === 0 && (
+                      <span className="text-muted small">Chargement...</span>
+                    )}
+                  </div>
+                </div>
+
+                {/* Spécialités */}
+                <div className="col-12">
+                  <label className="form-label">Spécialités</label>
+                  <div
+                    className="border rounded p-2"
+                    style={{ maxHeight: 120, overflowY: 'auto' }}
+                  >
+                    {specialties.map((s) => (
+                      <div key={s.id} className="form-check">
+                        <input
+                          type="checkbox"
+                          className="form-check-input"
+                          id={`spec-${s.id}`}
+                          checked={form.specialty_ids.includes(s.id)}
+                          onChange={() => toggleItem('specialty_ids', s.id)}
+                        />
+                        <label className="form-check-label" htmlFor={`spec-${s.id}`}>
+                          {s.name}
+                        </label>
+                      </div>
+                    ))}
+                    {specialties.length === 0 && (
+                      <span className="text-muted small">Chargement...</span>
+                    )}
+                  </div>
+                </div>
+
                 <div className="col-12">
                   <div className="form-check">
                     <input
@@ -146,7 +236,7 @@ const StaffDetail = ({ staff, onClose }) => (
             <li className="list-group-item d-flex justify-content-between">
               <span className="text-muted">Créé le</span>
               <span>
-                {new Date(staff.created_at).toLocaleDateString('fr-FR')}
+                {staff.created_at ? new Date(staff.created_at).toLocaleDateString('fr-FR') : '—'}
               </span>
             </li>
           </ul>
@@ -211,8 +301,9 @@ const Staff = () => {
             <h5 className="fw-bold mb-0">Gestion du staff</h5>
             <span className="text-muted small">{staffList.length} membre(s) au total</span>
           </div>
-          <button className="btn btn-primary" onClick={() => setShowForm(true)}>
-            + Nouveau membre
+          <button className="btn btn-primary d-flex align-items-center gap-1" onClick={() => setShowForm(true)}>
+            <i className="bi bi-plus-lg" />
+            Nouveau membre
           </button>
         </div>
 

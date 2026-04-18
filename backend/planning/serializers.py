@@ -22,8 +22,18 @@ class ShiftRequiredCertificationSerializer(serializers.ModelSerializer):
 
 
 class ShiftAssignmentSerializer(serializers.ModelSerializer):
-    staff_name = serializers.CharField(
-        source='staff.__str__', read_only=True
+    staff_name = serializers.CharField(source='staff.__str__', read_only=True)
+    shift_type_name = serializers.CharField(
+        source='shift.shift_type.name', read_only=True
+    )
+    care_unit_name = serializers.CharField(
+        source='shift.care_unit.name', read_only=True
+    )
+    shift_start = serializers.DateTimeField(
+        source='shift.start_datetime', read_only=True
+    )
+    shift_end = serializers.DateTimeField(
+        source='shift.end_datetime', read_only=True
     )
 
     class Meta:

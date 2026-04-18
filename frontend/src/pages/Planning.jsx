@@ -12,7 +12,7 @@ const formatDatetime = (dt) =>
 const StaffingBadge = ({ assigned, min, max }) => {
   const isUnder = assigned < min
   const isFull = max && assigned >= max
-  if (isUnder) return <span className="badge bg-danger">⚠️ {assigned}/{min} min</span>
+  if (isUnder) return <span className="badge bg-danger"><i className="bi bi-exclamation-triangle-fill me-1" />{assigned}/{min} min</span>
   if (isFull) return <span className="badge bg-secondary">Complet {assigned}/{max}</span>
   return <span className="badge bg-success">{assigned}/{min} min</span>
 }
@@ -287,8 +287,8 @@ const ShiftDetail = ({ shift, onUpdated, onClose }) => {
                       <span className="text-muted">Sous-effectif</span>
                       <span>
                         {detail.is_understaffed
-                          ? <span className="text-danger fw-bold">Oui ⚠️</span>
-                          : <span className="text-success">Non ✅</span>}
+                          ? <span className="text-danger fw-bold d-flex align-items-center gap-1"><i className="bi bi-exclamation-triangle-fill" />Oui</span>
+                          : <span className="text-success d-flex align-items-center gap-1"><i className="bi bi-check-circle-fill" />Non</span>}
                       </span>
                     </li>
                   </ul>
@@ -297,10 +297,10 @@ const ShiftDetail = ({ shift, onUpdated, onClose }) => {
                   <div className="d-flex justify-content-between align-items-center mb-2">
                     <h6 className="fw-bold mb-0">Staff assigné</h6>
                     <button
-                      className="btn btn-sm btn-outline-primary"
+                      className="btn btn-sm btn-outline-primary d-flex align-items-center gap-1"
                       onClick={() => setShowAssign(true)}
                     >
-                      + Assigner
+                      <i className="bi bi-plus-lg" />Assigner
                     </button>
                   </div>
 
@@ -388,8 +388,9 @@ const Planning = () => {
             <h5 className="fw-bold mb-0">Planning des gardes</h5>
             <span className="text-muted small">{shifts.length} shift(s) affiché(s)</span>
           </div>
-          <button className="btn btn-primary" onClick={() => setShowForm(true)}>
-            + Nouveau shift
+          <button className="btn btn-primary d-flex align-items-center gap-1" onClick={() => setShowForm(true)}>
+            <i className="bi bi-plus-lg" />
+            Nouveau shift
           </button>
         </div>
 
@@ -398,7 +399,7 @@ const Planning = () => {
           {[
             { key: 'all', label: 'Tous' },
             { key: 'today', label: "Aujourd'hui" },
-            { key: 'understaffed', label: '⚠️ Sous-effectif' },
+            { key: 'understaffed', label: 'Sous-effectif' },
           ].map((f) => (
             <button
               key={f.key}

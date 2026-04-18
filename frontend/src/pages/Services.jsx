@@ -255,8 +255,9 @@ const Services = () => {
             <h5 className="fw-bold mb-0">Gestion des services</h5>
             <span className="text-muted small">{services.length} service(s) au total</span>
           </div>
-          <button className="btn btn-primary" onClick={() => setShowForm(true)}>
-            + Nouveau service
+          <button className="btn btn-primary d-flex align-items-center gap-1" onClick={() => setShowForm(true)}>
+            <i className="bi bi-plus-lg" />
+            Nouveau service
           </button>
         </div>
 

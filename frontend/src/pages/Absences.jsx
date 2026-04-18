@@ -253,8 +253,9 @@ const Absences = () => {
             <h5 className="fw-bold mb-0">Gestion des absences</h5>
             <span className="text-muted small">{absences.length} absence(s) affichée(s)</span>
           </div>
-          <button className="btn btn-primary" onClick={() => setShowForm(true)}>
-            + Déclarer une absence
+          <button className="btn btn-primary d-flex align-items-center gap-1" onClick={() => setShowForm(true)}>
+            <i className="bi bi-plus-lg" />
+            Déclarer une absence
           </button>
         </div>
 

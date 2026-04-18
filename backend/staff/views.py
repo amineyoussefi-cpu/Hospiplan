@@ -4,10 +4,11 @@ from django.shortcuts import render
 from rest_framework import viewsets, filters
 from rest_framework.decorators import action
 from rest_framework.response import Response
-from .models import Role, Specialty, ContractType, Certification, Staff
+from .models import Role, Specialty, ContractType, Certification, Staff, StaffRole, StaffSpecialty
 from .serializers import (
     RoleSerializer, SpecialtySerializer, ContractTypeSerializer,
-    CertificationSerializer, StaffListSerializer, StaffDetailSerializer
+    CertificationSerializer, StaffListSerializer, StaffDetailSerializer,
+    StaffRoleSerializer, StaffSpecialtySerializer,
 )
 
 
@@ -29,6 +30,16 @@ class ContractTypeViewSet(viewsets.ModelViewSet):
 class CertificationViewSet(viewsets.ModelViewSet):
     queryset = Certification.objects.all()
     serializer_class = CertificationSerializer
+
+
+class StaffRoleViewSet(viewsets.ModelViewSet):
+    queryset = StaffRole.objects.all()
+    serializer_class = StaffRoleSerializer
+
+
+class StaffSpecialtyViewSet(viewsets.ModelViewSet):
+    queryset = StaffSpecialty.objects.all()
+    serializer_class = StaffSpecialtySerializer
 
 
 class StaffViewSet(viewsets.ModelViewSet):

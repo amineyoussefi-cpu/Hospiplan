@@ -1,3 +1,5 @@
 from django.contrib import admin
+from .models import Preference, Rule
 
-# Register your models here.
+admin.site.register(Preference)
+admin.site.register(Rule)
